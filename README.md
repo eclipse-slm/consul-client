@@ -7,7 +7,7 @@ nodes and services) and ships a Testcontainers based Consul for tests.
 | Module | Artifact | Content |
 |---|---|---|
 | `consul.model` | `org.eclipse.slm:consul.model` | request and response models, exceptions |
-| `consul.client` | `org.eclipse.slm:consul.client` | `ConsulClient` with `kv()`, `acl()`, `nodes()` and the `ConsulClientFactory` |
+| `consul.client` | `org.eclipse.slm:consul.client` | `ConsulClient` with `acl()`, `health()`, `kv()`, `nodes()`, `services()` and the `ConsulClientFactory` |
 | `consul.testing.containers` | `org.eclipse.slm:consul.testing.containers` | `ConsulTestContainer` |
 | `consul.testing.utils` | `org.eclipse.slm:consul.testing.utils` | test client factory and initializer for ACL and JWT auth |
 
