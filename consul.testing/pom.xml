@@ -6,17 +6,16 @@
 
     <parent>
         <groupId>org.eclipse.slm</groupId>
-        <artifactId>common.consul</artifactId>
-        <version>${revision}</version>
+        <artifactId>consul</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>common.consul.testing</artifactId>
-    <version>${revision}</version>
+    <artifactId>consul.testing</artifactId>
     <packaging>pom</packaging>
 
     <modules>
-        <module>common.consul.testing.containers</module>
-        <module>common.consul.testing.utils</module>
+        <module>consul.testing.containers</module>
+        <module>consul.testing.utils</module>
     </modules>
 
 </project>
