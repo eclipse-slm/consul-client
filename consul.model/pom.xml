@@ -5,6 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>consul.model</artifactId>
+    <name>Eclipse SLM - Consul client - model</name>
+    <description>Model classes of the Consul client of Eclipse SLM.</description>
     <packaging>jar</packaging>
 
     <parent>

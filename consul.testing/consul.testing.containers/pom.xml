@@ -5,6 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>consul.testing.containers</artifactId>
+    <name>Eclipse SLM - Consul client - testing - containers</name>
+    <description>Testcontainers for Consul used by the tests of Eclipse SLM.</description>
     <packaging>jar</packaging>
 
     <parent>

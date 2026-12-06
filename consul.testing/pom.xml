@@ -11,6 +11,8 @@
     </parent>
 
     <artifactId>consul.testing</artifactId>
+    <name>Eclipse SLM - Consul client - testing</name>
+    <description>Test support for the Consul client of Eclipse SLM.</description>
     <packaging>pom</packaging>
 
     <modules>

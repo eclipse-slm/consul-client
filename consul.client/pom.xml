@@ -5,6 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>consul.client</artifactId>
+    <name>Eclipse SLM - Consul client - client</name>
+    <description>Java client for HashiCorp Consul used by Eclipse SLM: KV and ACL APIs.</description>
     <packaging>jar</packaging>
 
     <parent>

@@ -5,6 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <artifactId>consul.testing.utils</artifactId>
+    <name>Eclipse SLM - Consul client - testing - utils</name>
+    <description>Test utilities for the Consul client of Eclipse SLM.</description>
     <packaging>jar</packaging>
 
     <parent>
