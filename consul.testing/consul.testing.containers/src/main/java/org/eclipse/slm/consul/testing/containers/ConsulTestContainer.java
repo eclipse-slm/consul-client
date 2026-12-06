@@ -1,6 +1,9 @@
 package org.eclipse.slm.consul.testing.containers;
 
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
+
+import java.time.Duration;
 
 public class ConsulTestContainer extends GenericContainer<ConsulTestContainer> {
 
@@ -17,6 +20,15 @@ public class ConsulTestContainer extends GenericContainer<ConsulTestContainer> {
         this.withEnv("CONSUL_LOCAL_CONFIG", ConsulTestContainer.CONSUL_LOCAL_CONFIG);
         this.withExposedPorts(ConsulTestContainer.CONSUL_PORT);
         this.withExtraHost("localhost", "host-gateway");
+        // The HTTP port is open before the agent has elected itself leader and synced its own service into the catalog;
+        // tests that start right away then miss the 'consul' service or get "No cluster leader". Ready means: the
+        // catalog lists the 'consul' service.
+        this.waitingFor(Wait.forHttp("/v1/catalog/service/consul")
+                .forPort(ConsulTestContainer.CONSUL_PORT)
+                .withHeader("X-Consul-Token", ConsulTestContainer.CONSUL_ROOT_TOKEN)
+                .forStatusCode(200)
+                .forResponsePredicate(body -> body.matches("(?s).*\"ServiceName\"\\s*:\\s*\"consul\".*"))
+                .withStartupTimeout(Duration.ofSeconds(90)));
     }
 
     public int getPort() {
